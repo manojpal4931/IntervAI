@@ -1,0 +1,52 @@
+
+// import express from "express";
+// import dotenv from "dotenv";
+// import { connectDB } from "./config/db.js";
+// import resumeRouter from "./routes/resume.route.js";
+
+// dotenv.config()
+
+//  const app = express()
+
+// app.use(express.json());
+
+
+// const PORT = process.env.PORT || 6002;
+
+// app.get("/", (req, res) => {
+//     res.send("Hello From Resume Services");
+// });
+
+// app.use("/",resumeRouter)
+
+
+// app.listen(PORT, () => {
+//     console.log(`Resume-Service Started on ${PORT}`);
+//     connectDB()
+// });
+
+import dotenv from "dotenv";
+
+dotenv.config();
+
+import express from "express";
+import { connectDB } from "./config/db.js";
+import resumeRouter from "./routes/resume.route.js";
+
+const app = express();
+
+app.use(express.json());
+
+const PORT = process.env.PORT || 6002;
+
+app.get("/", (req, res) => {
+    res.send("Hello From Resume Services");
+});
+
+app.use("/", resumeRouter);
+
+app.listen(PORT, () => {
+    console.log(`Resume-Service Started on ${PORT}`);
+    connectDB();
+});
+
