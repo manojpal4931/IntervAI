@@ -5,7 +5,7 @@ import api from "./api";
 export const getCurrentUser = async () => {
   try {
 
-    const response = await api.get("http://localhost:8000/api/me", {
+    const response = await api.get((import.meta.env.VITE_BACKEND_URL || "http://localhost:8000") + "/api/me", {
       withCredentials: true
     });
 
